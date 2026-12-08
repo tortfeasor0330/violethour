@@ -1,0 +1,322 @@
+<!-- ═══ THE VIOLET HOUR — GoHighLevel block 6-faq ═══
+     Paste into a Custom Code / HTML element. Self-contained: the
+     stylesheet is scoped to .vh so it cannot leak into the builder,
+     and the script runs once however many blocks are on the page. -->
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+html,body{background:#2A0F47}
+html{overflow-x:clip}
+.vh{
+  position:relative;box-sizing:border-box;display:flow-root;
+  width:100vw;max-width:100vw;margin-inline:calc(50% - 50vw);
+}
+.vh *,.vh *::before,.vh *::after{box-sizing:border-box}
+
+.vh{
+  --v1:#2A0F47; --v2:#3E1668; --v3:#4A1E7C;
+  --cream:#F6F2EC; --cream-2:#EAE2D7;
+  --ink:#1C1030; --ink-2:#574A6B;
+  --gold-hi:#F2D398; --gold:#D7A450; --gold-dp:#A5761F;
+  --mist:#C3B2DC; --mist-2:#9684B4;
+  --line:rgba(195,178,220,.2); --line-2:rgba(195,178,220,.11);
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  --shell:1200px; --gutter:clamp(1.1rem,4.5vw,2.5rem);
+  --r:18px;
+  color:#fff;font-family:var(--sans);font-size:1rem;line-height:1.65;
+  -webkit-font-smoothing:antialiased;background:var(--v1);
+}
+.vh p{margin:0}
+.vh img{max-width:100%;display:block}
+.vh :focus-visible{outline:2.5px solid var(--gold);outline-offset:3px;border-radius:6px}
+.vh ::selection{background:var(--gold);color:#241603}
+.vh .shell{max-width:var(--shell);margin-inline:auto;padding-inline:var(--gutter)}
+.vh .skip{position:absolute;left:-9999px}
+.vh .skip:focus{left:var(--gutter);top:.6rem;z-index:99;background:var(--gold);color:#241603;
+  padding:.6rem 1rem;border-radius:8px;font-size:.8rem;font-weight:700;text-decoration:none}
+
+/* ─────────── type ─────────── */
+.vh h1,.vh h2,.vh h3{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.vh h1{font-size:clamp(2.3rem,5.6vw,4.1rem);line-height:1.05}
+.vh h2{font-size:clamp(1.8rem,4vw,2.9rem)}
+.vh h3{font-size:1.06rem;letter-spacing:-.01em}
+.vh .amber{color:var(--gold)}
+.vh .lede{color:var(--mist);font-size:1.02rem;max-width:46ch}
+.vh .on-light .lede,.vh .lede.dark{color:var(--ink-2)}
+
+/* label pill, as in the reference */
+.vh .tag{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:.46rem .95rem;border-radius:999px;
+  border:1px solid var(--line);background:rgba(195,178,220,.1);color:#fff;
+}
+.vh .tag.light{border-color:rgba(28,16,48,.16);background:#fff;color:var(--ink)}
+.vh .tag .dot{width:.4rem;height:.4rem;border-radius:50%;background:var(--gold);flex:none}
+
+/* ─────────── buttons ─────────── */
+.vh .btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  font-size:.88rem;font-weight:700;letter-spacing:-.005em;
+  text-decoration:none;cursor:pointer;padding:.9rem 1.5rem;border-radius:999px;
+  border:1.5px solid transparent;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s;
+}
+.vh .btn svg{width:.95rem;height:.95rem;fill:none;stroke:currentColor;stroke-width:2.2;
+  stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vh .btn-gold{background:linear-gradient(170deg,var(--gold-hi),var(--gold) 55%,var(--gold-dp));
+  color:#241603;box-shadow:0 14px 30px -16px rgba(215,164,80,.9)}
+.vh .btn-gold:hover{transform:translateY(-2px)}
+.vh .btn-ghost{border-color:var(--line);color:#fff;background:rgba(195,178,220,.07)}
+.vh .btn-ghost:hover{border-color:var(--gold);transform:translateY(-2px)}
+.vh .btn-dark{background:var(--ink);color:#fff}
+.vh .btn-dark:hover{transform:translateY(-2px)}
+
+/* ─────────── header ─────────── */
+.vh .topbar{position:sticky;top:0;z-index:50;background:rgba(42,15,71,.82);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid transparent;transition:border-color .25s,background .25s}
+.vh .topbar.stuck{border-bottom-color:var(--line-2);background:rgba(42,15,71,.96)}
+.vh .topbar .shell{display:flex;align-items:center;gap:1rem;min-height:4.5rem}
+.vh .mark{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:#fff;flex:none}
+.vh .mark i{width:2.3rem;height:2.3rem;border-radius:10px;display:grid;place-items:center;font-style:normal;
+  background:linear-gradient(160deg,var(--gold-hi),var(--gold-dp));color:#241603;
+  font-weight:800;font-size:.82rem;letter-spacing:-.02em}
+.vh .mark b{display:block;font-size:.92rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.vh .mark small{display:block;font-size:.68rem;font-weight:500;color:var(--mist-2);line-height:1.2}
+.vh .topnav{margin-inline:auto;display:flex;gap:.1rem;
+  background:rgba(195,178,220,.08);border:1px solid var(--line-2);border-radius:999px;padding:.3rem}
+.vh .topnav a{font-size:.82rem;font-weight:600;color:var(--mist);text-decoration:none;
+  padding:.5rem .95rem;border-radius:999px;transition:.18s}
+.vh .topnav a:hover{color:#fff;background:rgba(195,178,220,.12)}
+.vh .topbar .btn{padding:.68rem 1.2rem;font-size:.82rem}
+.vh .burger{display:none;margin-left:auto;background:rgba(195,178,220,.12);border:0;color:#fff;
+  font:inherit;font-size:.8rem;font-weight:700;padding:.65rem 1.05rem;border-radius:999px;cursor:pointer}
+.vh .sheet{display:none}
+
+/* ─────────── hero ─────────── */
+.vh .hero{background:var(--v1);position:relative;overflow:hidden;
+  padding-block:clamp(2rem,5vw,3.4rem) clamp(1.5rem,3vw,2.2rem)}
+.vh .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(42rem 30rem at 50% 8%,rgba(122,60,190,.5),transparent 68%)}
+.vh .hero-in{position:relative;z-index:1}
+.vh .hero-grid{
+  display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,clamp(14rem,22vw,19rem)) minmax(0,14.5rem);
+  gap:clamp(1rem,2.4vw,2rem);align-items:start;
+}
+.vh .hero h1{margin-top:1.15rem}
+.vh .hero .lede{margin-top:1.25rem}
+.vh .hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
+
+/* figure, with the reference's halo */
+.vh .figwrap{position:relative;align-self:end;min-height:clamp(17rem,32vw,27rem);display:grid;place-items:end center}
+.vh .halo{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);
+  width:min(23rem,104%);aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(168,120,245,.42) 38%,transparent 66%);
+  box-shadow:inset 0 0 0 1px rgba(195,178,220,.22)}
+.vh .figwrap img{position:relative;z-index:1;width:auto;height:clamp(17rem,32vw,27rem);
+  filter:drop-shadow(0 26px 44px rgba(0,0,0,.6))}
+
+/* the two stacked side cards */
+.vh .sidecards{display:grid;gap:.85rem}
+.vh .card-dark{border:1px solid var(--line-2);border-radius:var(--r);padding:1.15rem 1.25rem;
+  background:linear-gradient(170deg,rgba(195,178,220,.12),rgba(195,178,220,.04))}
+.vh .card-dark h4{margin:0 0 .7rem;font-size:.7rem;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--mist-2)}
+.vh .who{display:flex;gap:.7rem;align-items:flex-start}
+.vh .who img{width:2.7rem;height:2.7rem;border-radius:50%;object-fit:cover;object-position:center 12%;flex:none}
+.vh .who .initials{width:2.7rem;height:2.7rem;border-radius:50%;flex:none;display:grid;place-items:center;
+  font-style:normal;font-size:.76rem;font-weight:800;letter-spacing:.02em;color:var(--gold);
+  background:rgba(215,164,80,.14);border:1px solid rgba(215,164,80,.32)}
+.vh .who b{display:block;font-size:.85rem;font-weight:700;line-height:1.3}
+.vh .who span{display:block;font-size:.76rem;color:var(--mist-2);line-height:1.4}
+.vh .notlist{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.vh .notlist li{font-size:.8rem;color:var(--mist);padding-left:1.4rem;position:relative;line-height:1.45}
+.vh .notlist li::before{content:"";position:absolute;left:.15rem;top:.52em;width:.62rem;height:.62rem;
+  border-radius:50%;border:1.5px solid rgba(195,178,220,.5)}
+
+/* stat strip */
+.vh .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  margin-top:clamp(1.4rem,3vw,2.2rem);padding-top:1.5rem;border-top:1px solid var(--line-2)}
+.vh .stat{display:flex;gap:.8rem;align-items:center}
+.vh .stat i{flex:none;width:2.3rem;height:2.3rem;border-radius:10px;display:grid;place-items:center;
+  background:rgba(215,164,80,.14);border:1px solid rgba(215,164,80,.3);font-style:normal}
+.vh .stat i svg{width:1.05rem;height:1.05rem;fill:none;stroke:var(--gold);stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.vh .stat b{display:block;font-size:1rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.vh .stat span{display:block;font-size:.76rem;color:var(--mist-2);line-height:1.35}
+
+/* ─────────── light band ─────────── */
+.vh .band{padding-block:clamp(3.2rem,7vw,5.5rem)}
+.vh .light{background:var(--cream);color:var(--ink)}
+.vh .light h2{color:var(--ink)}
+.vh .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(1.5rem,4vw,3.5rem);align-items:start;margin-top:1.6rem}
+.vh .rule{display:block;width:3.2rem;height:3px;border-radius:2px;background:var(--gold);margin-top:1.2rem}
+.vh .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.vh .chip{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:600;
+  padding:.6rem 1rem;border-radius:999px;background:#fff;border:1px solid rgba(28,16,48,.12);color:var(--ink)}
+.vh .chip svg{width:.95rem;height:.95rem;fill:none;stroke:var(--gold-dp);stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round}
+
+/* ─────────── journey cards ─────────── */
+.vh .mid{background:var(--v2)}
+.vh .cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.4rem}
+.vh .jcard{border:1px solid var(--line-2);border-radius:var(--r);padding:1.5rem;
+  background:linear-gradient(175deg,rgba(195,178,220,.1),rgba(195,178,220,.03));
+  transition:border-color .25s,transform .25s}
+.vh .jcard:hover{border-color:rgba(215,164,80,.45);transform:translateY(-3px)}
+.vh .jcard i{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:10px;
+  margin-bottom:1.1rem;background:rgba(215,164,80,.14);border:1px solid rgba(215,164,80,.3);font-style:normal}
+.vh .jcard i svg{width:1.15rem;height:1.15rem;fill:none;stroke:var(--gold);stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.vh .jcard p{margin-top:.55rem;font-size:.88rem;line-height:1.6;color:var(--mist)}
+
+/* ─────────── voices ─────────── */
+.vh .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem}
+.vh .vcard{border:1.5px dashed rgba(28,16,48,.25);border-radius:var(--r);padding:1.6rem;background:#fff}
+.vh .vcard p{font-size:.92rem;line-height:1.6;color:var(--ink-2)}
+.vh .vcard .ph{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold-dp);margin-bottom:.8rem}
+.vh .vnote{margin-top:1.6rem;font-size:.86rem;line-height:1.6;color:var(--ink-2);max-width:62ch}
+
+/* ─────────── faq ─────────── */
+.vh .faq{background:var(--v1)}
+.vh .qa{margin-top:2.2rem;display:grid;gap:.7rem;max-width:58rem}
+.vh .qa details{border:1px solid var(--line-2);border-radius:14px;
+  background:linear-gradient(175deg,rgba(195,178,220,.1),rgba(195,178,220,.03));transition:border-color .25s}
+.vh .qa details[open]{border-color:rgba(215,164,80,.42)}
+.vh .qa summary{cursor:pointer;list-style:none;padding:1.15rem 3rem 1.15rem 1.35rem;position:relative;
+  font-weight:700;font-size:.98rem;letter-spacing:-.01em;line-height:1.35}
+.vh .qa summary::-webkit-details-marker{display:none}
+.vh .qa summary::after{content:"";position:absolute;right:1.4rem;top:1.45rem;width:.6rem;height:.6rem;
+  border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);
+  transform:rotate(45deg);transition:transform .22s}
+.vh .qa details[open] summary::after{transform:rotate(225deg)}
+.vh .qa .ans{padding:0 1.35rem 1.3rem;font-size:.92rem;line-height:1.7;color:var(--mist);max-width:62ch}
+
+/* ─────────── footer ─────────── */
+.vh .foot{background:var(--v2);border-top:1px solid var(--line-2);padding-block:3rem 2.2rem}
+.vh .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2.4rem}
+.vh .foot h4{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 1rem}
+.vh .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+/* list links only — a bare `.foot a` outranks `.btn-gold` and greys out the
+   button label sitting in the footer */
+.vh .foot ul a{font-size:.88rem;color:var(--mist);text-decoration:none}
+.vh .foot ul a:hover{color:#fff}
+.vh .safety{margin-top:2.2rem;padding:1.3rem 1.45rem;border-radius:14px;max-width:74ch;
+  border:1px solid rgba(215,164,80,.45);background:rgba(215,164,80,.09);font-size:.89rem;line-height:1.65}
+.vh .safety b{display:block;color:var(--gold-hi);margin-bottom:.4rem;
+  font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.vh .disclaimer{margin-top:1rem;max-width:74ch;font-size:.78rem;line-height:1.6;color:var(--mist-2)}
+.vh .fineprint{margin-top:1.7rem;padding-top:1.2rem;border-top:1px solid var(--line-2);
+  display:flex;flex-wrap:wrap;gap:.5rem 1.8rem;font-size:.76rem;color:var(--mist-2)}
+
+/* ─────────── responsive ─────────── */
+@media (max-width:1040px){
+  .vh .hero-grid{grid-template-columns:1fr 1fr}
+  .vh .hero-grid > .hero-copy{grid-column:1 / -1}
+  .vh .cards4{grid-template-columns:1fr 1fr}
+  .vh .vgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .vh .topnav,.vh .topbar .btn{display:none}
+  .vh .burger{display:block}
+  .vh .sheet{position:fixed;inset:4.6rem var(--gutter) auto;z-index:49;background:rgba(42,15,71,.98);
+    backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:16px;padding:.8rem}
+  .vh .sheet.open{display:grid;gap:.15rem}
+  .vh .sheet a{padding:.8rem 1rem;border-radius:10px;text-decoration:none;font-size:.9rem;
+    font-weight:600;color:var(--mist)}
+  .vh .sheet .btn{margin-top:.5rem;color:#241603}
+  .vh .hero-grid{grid-template-columns:1fr}
+  .vh .figwrap{min-height:0;order:3}
+  .vh .figwrap img{height:clamp(14rem,52vw,20rem)}
+  .vh .strip{grid-template-columns:1fr 1fr}
+  .vh .about-grid,.vh .foot-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .vh .cards4,.vh .vgrid,.vh .strip{grid-template-columns:1fr}
+}
+</style>
+
+<div class="vh vh-site">
+<!-- ══ faq ══ -->
+  <section class="band faq" id="vh-faq">
+    <div class="shell">
+      <span class="tag"><span class="dot"></span>FAQs</span>
+      <h2 style="margin-top:1.1rem">Before You Come</h2>
+      <div class="qa">
+        <details>
+          <summary>Is this therapy?</summary>
+          <div class="ans">No. It's a peer support circle &mdash; people with similar experience, talking honestly, with a psychologist present to keep it safe and to say when something belongs with a professional instead. It is not treatment, and it is not a substitute for your oncology team or your own therapist.</div>
+        </details>
+        <details>
+          <summary>Do I have to talk?</summary>
+          <div class="ans">No. Camera off and microphone off is completely normal, and a lot of people do that for the first few weeks. Nobody is put on the spot or asked to introduce themselves.</div>
+        </details>
+        <details>
+          <summary>I'm a carer, not a patient. Can I come?</summary>
+          <div class="ans">Yes. Partners, parents, adult children and close friends are welcome. Caring for someone through cancer has its own weight and very few places to put it down.</div>
+        </details>
+        <details>
+          <summary>Is it really free?</summary>
+          <div class="ans">Yes, and there is nothing to buy at the end. No product is sold or recommended in the circle, and no one in it earns anything from your being there.</div>
+        </details>
+        <details>
+          <summary>Who else will see me?</summary>
+          <div class="ans">Only the other people in the circle that evening &mdash; it isn't recorded, streamed or posted. Everyone agrees at the start that what is said in the hour stays in the hour. [Confirm the group size cap and whether sessions are ever recorded for anyone.]</div>
+        </details>
+        <details>
+          <summary>What if I'm having a really bad day?</summary>
+          <div class="ans">Come anyway if you want to, and leave whenever you need to. But if you're in crisis, please don't wait for Thursday &mdash; the numbers in the footer are answered now, and your medical team should hear from you too.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  if (window.__vhUI) return; window.__vhUI = 1;
+
+  /* Page-builder rows are not centred on the viewport, so calc(50% - 50vw)
+     leaves a gap on one side. Measure instead: zero the margins, read where
+     the element really sits, then push each side out on its own. */
+  function fullBleed(){
+    document.querySelectorAll('.vh-site').forEach(function(el){
+      el.style.marginLeft = '0'; el.style.marginRight = '0'; el.style.width = 'auto';
+      var r = el.getBoundingClientRect(), w = document.documentElement.clientWidth;
+      el.style.marginLeft  = (-r.left) + 'px';
+      el.style.marginRight = (r.right - w) + 'px';
+      el.style.width = 'auto';
+    });
+  }
+
+  function header(){
+    var bar = document.getElementById('vh-topbar');
+    if (!bar) return;
+    var onScroll = function(){ bar.classList.toggle('stuck', window.scrollY > 8); };
+    onScroll(); addEventListener('scroll', onScroll, {passive:true});
+  }
+
+  function menu(){
+    var b = document.getElementById('vh-burger'), s = document.getElementById('vh-sheet');
+    if (!b || !s) return;
+    b.addEventListener('click', function(){
+      var open = s.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    s.addEventListener('click', function(e){
+      if (e.target.tagName === 'A'){ s.classList.remove('open'); b.setAttribute('aria-expanded','false'); }
+    });
+  }
+
+  function run(){ fullBleed(); header(); menu(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+  addEventListener('resize', function(){
+    clearTimeout(window.__vhFb); window.__vhFb = setTimeout(fullBleed, 120);
+  });
+})();
+</script>

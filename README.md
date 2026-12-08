@@ -1,91 +1,87 @@
-# violethour.online — 4Life Transfer Factor Max
+# The Violet Hour — life during and after cancer
 
-Same palette, typography and layout as before. All of the content is new: the
-page is now about 4Life Transfer Factor Max and the crossover clinical study
-behind it, instead of mental wellness coaching.
+Rebuilt on the layout of the supplied reference: sticky header with a pill CTA,
+hero with a badge, three-line headline, stacked side cards, figure with a halo,
+four-item stat strip; light "about" band; dark four-card band; light voices
+band; FAQ accordion; footer.
 
-Registration still runs on WebinarKit, webinar `6aac26cd9cdc894daeb71a6c`.
+Dark bands alternate `#2A0F47` and `#3E1668` in place of the reference's dark
+green. Hero and FAQ are `#2A0F47`; journey and footer are `#3E1668`; about and
+voices are cream. Type is Plus Jakarta Sans, matching the reference's weight
+and tracking rather than the old Anton.
+
+All previous content is gone — no 4Life, no Transfer Factor, no WebinarKit, no
+AMARE. Verified clean.
 
 ## What's here
 
 | Path | What it is |
 |---|---|
-| `blocks/block-1-header.html` … `block-6-footer.html` | Six GoHighLevel Custom Code blocks, in order |
+| `blocks/block-1-header.html` … `block-7-footer.html` | Seven GoHighLevel Custom Code blocks, in order |
 | `site/` | The same page as one static site, for Vercel |
-| `site/index.html` | Everything inlined once, images and the PDF as real files |
-| `site/assets/tf-max-clinical-study.pdf` | The white paper, served from the site |
-| `violet-hour-site.zip` | `site/` zipped, ready to drag onto Vercel |
-| `violethour-github-repo.zip` | The same thing laid out as a git repo |
+| `site/index.html` | Everything inlined once, images as real files |
+| `site/vercel.json` | Security headers, long cache on images |
 | `vh.src.html` | Single source of truth — edit this |
 | `split_vh.py` | Rebuilds the blocks and the site from the source |
 | `preview.jpg` | Full-page desktop render |
 
-## Page structure
+## Placeholders you need to fill
 
-1. **Header** — The study, The product, FAQ, Register
-2. **Hero** — 4Life banner, the registration form, and an *Order Transfer
-   Factor Max* button beneath it
-3. **The study** — what the paper found, the two figures redrawn in the site
-   palette, and a link to the PDF and to 4Life's announcement
-4. **The product** — the bottle, 4Life's own label claims verbatim, buy button;
-   then your host
-5. **FAQ + register** — including how many people were in the study, and the
-   commission disclosure
-6. **Footer** — FDA statement, independent-distributor notice, no income claims
+Everything in square brackets on the page is a fact only you or the person
+named can confirm. Search `vh.src.html` for `[`.
 
-## Two things to change before this goes live
+- **`[Host name]` and `[Role …]`** in the hero side card, and the hero figure's
+  alt text. I used Proceso's photo because he has been the face of The Violet
+  Hour throughout — change it if that's wrong. I have **not** written that he
+  or anyone else is a cancer survivor. If that's the story, it has to come from
+  him, in his words, with his permission.
+- **Dr. Minerva Molon** — listed as the psychologist in the room, with a
+  bracketed note. Confirm she's involved in this before publishing. Her name on
+  a cancer support page is a professional commitment, not a design element.
+- **`[Time]` Manila** in the stat strip.
+- **Registration link** — the footer and header CTAs currently point at `#`.
+- **Group size and recording** — bracketed in the "Who else will see me?" FAQ.
+- **Privacy policy** — still `href="#"`, and this one matters more than usual
+  given who is filling in the form.
 
-- **The order link.** Every "Order Transfer Factor Max" button currently points
-  at `https://www.4life.com/`. Replace it with your own distributor store URL,
-  or you earn nothing on the orders. Search `vh.src.html` for `4life.com/` —
-  four hits.
-- **The webinar topic.** WebinarKit still has the mental-wellness session behind
-  webinar `6aac26cd9cdc894daeb71a6c`. The page now promises an hour on the study
-  and the product, so change the webinar in WebinarKit to match.
+## Testimonials are blank on purpose
 
-Also still open: the footer privacy policy link is `href="#"`.
+The voices section ships as three marked placeholders, and there's a visible
+note in the page saying why. I won't write testimonials in invented people's
+voices, and least of all for cancer patients. Collect two or three real ones
+with written permission and they will do more work than anything drafted for
+you. If nobody is ready, delete the section — an empty space reads better than
+a fabricated one.
 
-## What the study actually says
+## Safety content that should stay
 
-Four healthy adults, each acting as their own control in a crossover design with
-a one-week washout. Blood drawn at baseline and at one, two and three hours.
-Measured increases in cell surface markers on gamma/delta T cells and dendritic
-cells, and increased mobilisation of immune stem cells.
+- The footer crisis block with NCMH 1553 / 0917 899 8727, Spain 024, US 988,
+  UK 111 and Samaritans 116 123, plus "contact your oncology team".
+- The "What this isn't" card in the hero.
+- The footer disclaimer: not a medical service, no diagnosis, treatment or
+  medical advice, nothing sold.
+- The FAQ answer on crisis days.
 
-The page states the participant count plainly rather than burying it, and the
-FAQ says what the study did not measure. That is deliberate: a reader who finds
-"four people" somewhere else after being sold on the page is a reader you lose.
-
-Source: Clinical Study Report 058-010, NIS Labs, Klamath Falls, Oregon,
-December 2025. The two figures on the page are redrawn from the white paper.
-
-## Claims and compliance
-
-- The FDA disclaimer appears in the footer and again in the FAQ.
-- The label claims under "The product" are reproduced as 4Life prints them, and
-  marked as 4Life's claims rather than presented as our own findings.
-- The footer states that this is an independent distributor's site and not
-  4Life's, that store links are commissioned, and that nothing is an income
-  claim.
-- No disease, treatment, prevention or cure language anywhere on the page.
-
-If you rewrite the copy, keep those four.
+If you rewrite the copy, keep those four. A page aimed at people with a cancer
+diagnosis is read by people having a bad night.
 
 ## GoHighLevel
 
-Paste each block into its own Custom Code element, blocks 1 → 6 top to bottom.
+Paste blocks 1 → 7 into seven Custom Code elements, in order.
 
-- The stylesheet is scoped to `.vh`, so nothing leaks into the builder.
-- Our ids and anchors are namespaced `vh-`; WebinarKit's `wk_element_*` ids are
-  untouched because their script looks them up by exact name.
-- Block 2 carries the WebinarKit stylesheet, scripts and init. Their script
-  reads `document.currentScript.dataset.delay` on its first line, so it must
-  stay a plain `<script src>` tag.
-- The white paper link inside the blocks is absolute
-  (`https://www.violethour.online/assets/...`), so the site has to be deployed
-  for it to resolve.
+- CSS is scoped to `.vh`, so nothing leaks into the builder.
+- Ids and anchors are namespaced `vh-`.
+- The script is guarded and runs once however many blocks are on the page.
+- Cross-block anchors resolve once all seven are on the page.
 
 ## Rebuilding
 
 Edit `vh.src.html`, then run `python3 split_vh.py` from that folder. It rewrites
 both `blocks/` and `site/`.
+
+## One thing to settle before this goes live
+
+Five days ago this domain was a 4Life Transfer Factor Max sales page with a
+clinical study and an order button. It cannot be both. See the note in the
+conversation — short version: a supplement offer and a cancer audience must not
+share a site, a Facebook page, an ad account or a mailing list.
